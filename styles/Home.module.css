@@ -90,7 +90,7 @@
   color: var(--green);
 }
 
-.card p {
+.card text {
   margin: 0;
   font-size: 1.25rem;
   line-height: 1.5;
@@ -103,7 +103,7 @@
 }
 
 .firstLeaf {
-  position: absolute;
+  position: fixed;
   bottom: 0%;
   width: 200px;
   z-index: -1000;
@@ -111,7 +111,7 @@
 }
 
 .secondLeaf {
-  position: absolute;
+  position: fixed;
   right: 0%;
   bottom: 0%;
   width: 200px;

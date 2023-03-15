@@ -289,7 +289,7 @@ const Register: FunctionComponent<RegisterProps> = ({
                 !targetAddress
               }
             >
-              Register from L2
+              Register domain
             </Button>
           </div>
         </div>

@@ -27,11 +27,10 @@ import RegisterCheckboxes from "../domains/registerCheckboxes";
 import RegisterSummary from "../domains/registerSummary";
 import salesTax from "sales-tax";
 import Wallets from "../UI/wallets";
-import registerCalls from "../../utils/registerCalls";
+import registrationCalls from "../../utils/callData/registrationCalls";
 import UsForm from "../domains/usForm";
 import { computeMetadataHash, generateSalt } from "../../utils/userDataService";
-import ArrowLeftIcon from "../UI/iconsComponents/icons/arrows/arrowLeftIcon";
-import theme from "../../styles/theme";
+import BackButton from "../UI/backButton";
 
 type RegisterDiscountProps = {
   domain: string;
@@ -83,7 +82,7 @@ const RegisterDiscount: FunctionComponent<RegisterDiscountProps> = ({
     });
   const { writeAsync: execute, data: registerData } = useContractWrite({
     // calls: renewalBox
-    //   ? callData.concat(registerCalls.renewal(encodedDomain, price))
+    //   ? callData.concat(registrationCalls.renewal(encodedDomain, price))
     //   : callData,
     calls: callData,
   });
@@ -106,7 +105,7 @@ const RegisterDiscount: FunctionComponent<RegisterDiscountProps> = ({
       setMetadataHash(
         await computeMetadataHash(
           email,
-          mailGroups,
+          //mailGroups,
           isUsResident ? usState : "none",
           salt
         )
@@ -161,9 +160,9 @@ const RegisterDiscount: FunctionComponent<RegisterDiscountProps> = ({
       hexToDecimal(address) === hexToDecimal(targetAddress);
     // Common calls
     const calls = [
-      registerCalls.mint(newTokenId),
-      registerCalls.approve(price),
-      registerCalls.buy_discounted(
+      registrationCalls.mint(newTokenId),
+      registrationCalls.approve(price),
+      registrationCalls.buy_discounted(
         encodedDomain,
         newTokenId,
         targetAddress,
@@ -175,12 +174,12 @@ const RegisterDiscount: FunctionComponent<RegisterDiscountProps> = ({
 
     // If the user is a US resident, we add the sales tax
     if (salesTaxRate) {
-      calls.unshift(registerCalls.vatTransfer(salesTaxAmount)); // IMPORTANT: We use unshift to put the call at the beginning of the array
+      calls.unshift(registrationCalls.vatTransfer(salesTaxAmount)); // IMPORTANT: We use unshift to put the call at the beginning of the array
     }
 
     // If the user do not have a main domain and the address match
     if (addressesMatch && !hasMainDomain) {
-      calls.push(registerCalls.addressToDomain(encodedDomain));
+      calls.push(registrationCalls.addressToDomain(encodedDomain));
     }
 
     // Merge and set the call data
@@ -240,10 +239,7 @@ const RegisterDiscount: FunctionComponent<RegisterDiscountProps> = ({
     <div className={styles.container}>
       <div className={styles.card}>
         <div className={styles.form}>
-          <div className={styles.backArrow} onClick={() => goBack()}>
-            <ArrowLeftIcon width="24px" color={theme.palette.secondary.main} />
-            <p className="ml-2">Back</p>
-          </div>
+          <BackButton onClick={() => goBack()} />
           <div className="flex flex-col items-start gap-4 self-stretch">
             <p className={styles.legend}>Your registration</p>
             <h3 className={styles.domain}>{getDomainWithStark(domain)}</h3>

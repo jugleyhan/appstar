@@ -6,7 +6,7 @@ type ButtonProps = {
   children: string | ReactNode;
   disabled?: boolean;
   variation?: string;
-  style?: React.CSSProperties;
+  radius?: string; 
 };
 
 const Button: FunctionComponent<ButtonProps> = ({
@@ -14,14 +14,14 @@ const Button: FunctionComponent<ButtonProps> = ({
   onClick,
   disabled = false,
   variation = "primary",
-  style,
+  radius,
 }) => {
   return (
     <button
       disabled={disabled}
       onClick={onClick}
       className={` ${styles["nq-button"]} ${styles[variation]}`}
-      style={style}
+      style={radius ? { borderRadius: radius } : undefined}
     >
       {children}
     </button>
